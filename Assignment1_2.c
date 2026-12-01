@@ -1,6 +1,6 @@
 // 2) Open File in Given Mode
 // • Accept file name and mode (R, W, RW, A) from user.
-// • Convert mode to flags (O_RDONLY, O_WRONLY, O_RDWR, O_APPEND | O_CREAT).
+// • Convert mode to flags (O_RDONLY, O_WRONLY, O_RDWR, O_WRONLY | O_APPEND | O_CREAT).
 // • Open file accordingly and display fd.
 
 #include<stdio.h>
@@ -16,10 +16,16 @@ int main()
     char Mode[3] = {'\0'};
 
     printf("Enter file Name to be opened :\n");
-    scanf("%s",Arr);
+    if(scanf("%49s",Arr) != 1)
+    {
+        return -1;
+    }
 
     printf("Enter Mode for file to be opened : \n");
-    scanf("%s",Mode);
+    if(scanf("%2s",Mode) != 1)
+    {
+        return -1;
+    }
 
     if(Mode[0] == 'R' && Mode[1] == '\0')
     {
@@ -35,7 +41,7 @@ int main()
     }
     else if(Mode[0] == 'A' && Mode[1] == '\0')
     {
-        fd = open(Arr,O_APPEND | O_CREAT,0666);
+        fd = open(Arr,O_WRONLY | O_APPEND | O_CREAT,0666);
     }
     else
     {

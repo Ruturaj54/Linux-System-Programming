@@ -14,10 +14,14 @@ int main()
     int fd = 0;
     char Arr[50] = {'\0'};
     int iRet = 0;
-    char Buffer[1];
+    char Buffer[1024];     // one read() call per 1 KB instead of per byte
+    long long iTotal = 0;
 
     printf("Enter file Name to be opened :\n");
-    scanf("%s",Arr);
+    if(scanf("%49s",Arr) != 1)
+    {
+        return -1;
+    }
 
     fd = open(Arr,O_RDONLY);
     if(fd == -1)
@@ -30,6 +34,7 @@ int main()
 
 
     printf("Data from file is : \n");
+    fflush(stdout);        // printf is buffered and write() is not: flush first so the output stays in order
 
     // iRet = read(fd,Buffer,sizeof(Buffer));
 
@@ -39,7 +44,12 @@ int main()
         {
             break;
         }
-        write(1,Buffer,iRet);
+        if(write(1,Buffer,iRet) != iRet)
+        {
+            iRet = -1;
+            break;
+        }
+        iTotal = iTotal + iRet;
         
     }
 
@@ -52,20 +62,18 @@ int main()
     }
     
 
+    printf("\nTotal bytes read : %lld\n",iTotal);
+
     close(fd);
     return 0;
 }
 
 
 //OUTPUT :
-// ruturaj@ruturaj-Inspiron-16-5620:~/Desktop/LSP_Assignment$ ./Myexe 
+// $ ./bin/Assignment2_1
 // Enter file Name to be opened :
 // Marvellous.txt
-// Data from file is : 
+// Data from file is :
 // JAY GANESH
-// ruturaj@ruturaj-Inspiron-16-5620:~/Desktop/LSP_Assignment$ gcc Assignment2_1.c -o Myexe
-// ruturaj@ruturaj-Inspiron-16-5620:~/Desktop/LSP_Assignment$ ./Myexe 
-// Enter file Name to be opened :
-// Marvellous.txt
-// Data from file is : 
-// JAY GANESH
+//
+// Total bytes read : 11
