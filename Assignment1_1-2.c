@@ -15,14 +15,17 @@ int main()
     char Arr[50] = {'\0'};
 
     printf("Enter File Name to open : \n");
-    scanf("%s",Arr);
+    if(scanf("%49s",Arr) != 1)
+    {
+        return -1;
+    }
 
     fd = open(Arr,O_RDONLY);
 
     if(fd == -1)
     {
         printf("Error: Issue while opening file\n");
-        perror("Error:\n");
+        perror("open");
         return -1;
     }
     

@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build every exercise with warnings as errors
+        run: make CFLAGS="-std=gnu17 -O2 -Wall -Wextra -Werror"
+
+      - name: Smoke-test against the sample files
+        run: |
+          printf 'Marvellous.txt\n3\n' | ./bin/Assignment1_5 | grep -q 'Data from file is : JAY$'
+          printf 'Marvellous.txt\n' | ./bin/Assignment2_1 | grep -q 'Total bytes read : 11'
+          printf 'Demo.txt\n' | ./bin/Assignment1_4 | grep -q 'File type is : Regular file'
+          printf 'Demo.txt\nREAD\n' | ./bin/Assignment1_3 | grep -q 'is accessible with Mode : read'

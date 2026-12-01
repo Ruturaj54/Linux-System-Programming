@@ -19,10 +19,17 @@ int main()
     char *Buffer = NULL;
 
     printf("Enter file Name to be opened :\n");
-    scanf("%s",Arr);
+    if(scanf("%49s",Arr) != 1)
+    {
+        return -1;
+    }
 
     printf("Enter number of bytes to read from file : \n");
-    scanf("%d",&iNo);
+    if((scanf("%d",&iNo) != 1) || (iNo <= 0))
+    {
+        printf("Number of bytes must be a positive integer\n");
+        return -1;
+    }
 
     fd = open(Arr,O_RDONLY);
     if(fd == -1)
@@ -32,7 +39,13 @@ int main()
         return -1;
     }
 
-    Buffer = (char *)malloc(iNo);
+    Buffer = (char *)malloc(iNo + 1);     // one extra byte for the terminating '\0'
+    if(Buffer == NULL)
+    {
+        printf("Unable to allocate memory\n");
+        close(fd);
+        return -1;
+    }
 
     iRet = read(fd,Buffer,iNo);
     if(iRet == -1)
@@ -44,6 +57,7 @@ int main()
         return -1;
     }
 
+    Buffer[iRet] = '\0';                  // read() does not terminate the data
     printf("Number of bytes read : %d\n",iRet);
     printf("Data from file is : %s\n",Buffer);
 

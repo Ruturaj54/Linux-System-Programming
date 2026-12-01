@@ -7,6 +7,7 @@
 #include<string.h>
 #include<unistd.h>
 #include<errno.h>
+#include<ctype.h>
 
 
 
@@ -14,20 +15,10 @@
 void MakeLowercase(char *Mode)
 {
     int i = 0;
-    char temp = '\0';
 
-    for(i = 0;i < sizeof(Mode);i++)
+    for(i = 0; Mode[i] != '\0'; i++)     // walk to the terminator; sizeof(Mode) is the pointer size, not the length
     {
-        if(Mode[i] > 'A' && Mode[i] < 'Z')
-        {
-            temp = Mode[i];
-            temp = temp + 32;
-            Mode[i] = temp;
-        }
-        if(Mode[i] == '\0')
-        {
-            break;
-        }
+        Mode[i] = tolower((unsigned char)Mode[i]);
     }
 }
 
@@ -39,9 +30,15 @@ int main()
     int accessflag = 0;
 
     printf("Enter file name : \n");
-    scanf("%s",FileName);
+    if(scanf("%49s",FileName) != 1)
+    {
+        return -1;
+    }
     printf("Enter mode to check (read/write/execute) : \n");
-    scanf("%s",Mode);
+    if(scanf("%9s",Mode) != 1)
+    {
+        return -1;
+    }
 
     MakeLowercase(Mode);
 
